@@ -6,7 +6,7 @@ This is a lab project from an introductory Digital Design class where I implemen
 
 There are many ways to implement Snake on an FPGA. One of the most common approaches uses Finite State Machines (FSMs) at each coordinate on the grid to represent on/off states. Although this is an effective method, I chose a different approach: I implemented the snake using arrays and the secondary finite state machines required to support them.
 
-I selected this method because I wanted to challenge myself by implementing the game in a more software-like manner (similar to how Snake is typically implemented with arrays and coordinates in software). This approach revealed several inefficiencies that I had to solve.
+I selected this method because I wanted to challenge myself by implementing the game in a more software-like manner (similar to how Snake is typically implemented with arrays and coordinates in software). However, this approach is inefficient due to the complexity of representing the arrays in hardware which limited the size of the snake - I learned this when I first compiled the project.
 
 ## DevTools
 
@@ -18,11 +18,11 @@ I selected this method because I wanted to challenge myself by implementing the 
 
 ### Hardware
 
-1. **DE1-SoC Board** (primary platform — easily adaptable)
+1. **DE1-SoC Board** (primary platform — perhaps adaptable to other platforms )
 2. Arduino 16x16 extension display board connected to the **GPIO_1** port
 3. Original-style NES Game Controller
-   - Most modern replicas operate at 3.3V, although original controllers run at 5V.
-   - **Important**: If using a 5V controller, **do not** connect its data lines directly to the DE1-SoC I/O pins, as they are 3.3V tolerant and can be damaged.
+   - Most modern replicas can operate at 3.3V, although original controllers run at 5V.
+   - **Important**: If using a 5V controller, **DO NOT** connect its data lines directly to the DE1-SoC I/O pins, as they are 3.3V tolerant and can be damaged.
 4. **Teensy 4.1 Board** — used to regulate 5V power down to a stable 3.3V for the NES controller.
    - Not strictly necessary, but provides a reliable voltage regulator. A simple voltage divider was considered but rejected due to unstable voltage under varying current loads.
 
