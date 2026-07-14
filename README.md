@@ -1,13 +1,15 @@
 # Snake Game in Digital Logic
 
 ## Overview
+
 This is a lab project from an introductory Digital Design class where I implemented a version of the classic Snake game on hardware — a **DE1-SoC Field Programmable Gate Array (FPGA)** — to test and demonstrate my system and digital design skills.
 
-There are many ways to implement Snake on an FPGA. One of the most common approaches uses Finite State Machines (FSMs) at each coordinate on the grid to represent on/off states. Although this is an effective method, I chose a different approach: I implemented the snake using arrays and the secondary finite state machines required to support them. 
+There are many ways to implement Snake on an FPGA. One of the most common approaches uses Finite State Machines (FSMs) at each coordinate on the grid to represent on/off states. Although this is an effective method, I chose a different approach: I implemented the snake using arrays and the secondary finite state machines required to support them.
 
 I selected this method because I wanted to challenge myself by implementing the game in a more software-like manner (similar to how Snake is typically implemented with arrays and coordinates in software). This approach revealed several inefficiencies that I had to solve.
 
 ## DevTools
+
 - Intel Quartus Prime 17.0
 - ModelSim
 - Notepad (used to write `.do` run files for ModelSim)
@@ -15,6 +17,7 @@ I selected this method because I wanted to challenge myself by implementing the 
 ## Specs
 
 ### Hardware
+
 1. **DE1-SoC Board** (primary platform — easily adaptable)
 2. Arduino 16x16 extension display board connected to the **GPIO_1** port
 3. Original-style NES Game Controller
@@ -26,9 +29,11 @@ I selected this method because I wanted to challenge myself by implementing the 
 ![Physical Layout](Assets/Physical%20Layout.png)
 
 ### Configuration
+
 Hardware pin assignments were configured in Quartus Prime to properly map all peripherals. The display board is mounted 90 degrees rotated from its default orientation, requiring adjusted input mappings.
 
 ### Game Features
+
 - Snake starts at length **3** (2 tail segments + head).
 - Maximum snake length: **64** units (limited by the array implementation).
 - Speed control via switches SW0–SW8 (binary value). SW9 is the system reset.
